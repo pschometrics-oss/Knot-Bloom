@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -32,6 +33,10 @@
         <a id="igHeaderLink" href="#" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
           <i class="fa-brands fa-instagram"></i>
         </a>
+        <button class="icon-btn" id="openWishlistBtn" aria-label="Wishlist" title="Saved Items">
+          <i class="fa-regular fa-heart"></i>
+          <span class="mini-badge" id="wishCount" style="display:none;">0</span>
+        </button>
         <button class="cart-btn" id="openCartBtn" aria-label="Open Cart">
           <i class="fa-solid fa-bag-shopping"></i>
           <span class="cart-badge" id="cartCount">0</span>
@@ -68,7 +73,13 @@
   <main class="container" id="catalogSection">
     <div class="section-head">
       <h3 id="activeCatTitle">All Handmade Pieces</h3>
-      <span class="item-count" id="itemCount">0 items</span>
+      <div class="filter-right">
+        <label class="ready-toggle">
+          <input type="checkbox" id="readyOnlyChk" />
+          <span>Ready to Ship</span>
+        </label>
+        <span class="item-count" id="itemCount">0 items</span>
+      </div>
     </div>
     <div class="product-grid" id="productGrid"></div>
   </main>
@@ -109,7 +120,7 @@
     </div>
   </div>
 
-  <!-- Cart & Checkout Drawer -->
+  <!-- Cart & UPI Checkout Drawer -->
   <div class="modal-backdrop" id="cartModal" aria-hidden="true">
     <div class="modal-sheet cart-sheet">
       <div class="cart-head">
@@ -120,17 +131,30 @@
       <div class="cart-footer" id="cartFooter">
         <div class="bill-row"><span>Subtotal</span><span id="billSubtotal">₹0</span></div>
         <div class="bill-row"><span>All-India Shipping</span><span id="billShipping">₹60</span></div>
-        <div class="bill-row total"><span>Total</span><span id="billTotal">₹0</span></div>
+        <div class="bill-row total"><span>Total Payable</span><span id="billTotal">₹0</span></div>
 
+        <!-- Customer Details -->
         <div class="checkout-form">
           <input type="text" id="custName" placeholder="Your Full Name *" />
-          <input type="tel" id="custPhone" placeholder="10-Digit WhatsApp Number *" maxlength="10" />
+          <input type="tel" id="custPhone" placeholder="10-Digit WhatsApp Number *" maxlength="10" inputmode="numeric" />
           <textarea id="custAddress" rows="2" placeholder="Full Delivery Address with Pincode *"></textarea>
           <input type="text" id="custNote" placeholder="Custom colour / Gift note (Optional)" />
         </div>
 
+        <!-- UPI QR Payment Box -->
+        <div class="upi-box" id="upiPaymentBox">
+          <div class="upi-title"><i class="fa-solid fa-qrcode"></i> Pay via UPI / QR (Pre-Pay)</div>
+          <div class="qr-wrap" id="upiQrMount"></div>
+          <div class="upi-id-row">
+            <span id="upiIdDisplay">yourname@upi</span>
+            <button type="button" class="mini-btn" id="copyUpiBtn"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <a id="upiIntentLink" href="#" class="upi-app-btn"><i class="fa-solid fa-bolt"></i> Pay via GPay / PhonePe / Paytm</a>
+          <input type="tel" id="utrInput" class="utr-input" maxlength="12" inputmode="numeric" placeholder="Enter 12-Digit UPI UTR / Ref No. (Optional if paying on WA)" />
+        </div>
+
         <button class="btn-primary full-width" id="placeOrderWaBtn">
-          <i class="fa-brands fa-whatsapp"></i> Order &amp; Pay via WhatsApp
+          <i class="fa-brands fa-whatsapp"></i> Confirm Order on WhatsApp
         </button>
       </div>
     </div>
