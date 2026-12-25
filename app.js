@@ -1,3 +1,17 @@
+
+window.kbImgFallback = function(imgEl) {
+  const src = imgEl.getAttribute('src') || '';
+  const step = Number(imgEl.dataset.fbStep || 0);
+  const exts = ['.png', '.webp', '.jpg', '.jpeg'];
+  const base = src.replace(/\.(png|webp|jpg|jpeg)(\?.*)?$/i, '');
+  if (step < exts.length - 1 && base !== src) {
+    const nextExt = exts.find((e, idx) => idx > step && !src.toLowerCase().endsWith(e));
+    imgEl.dataset.fbStep = String(step + 1);
+    if (nextExt) { imgEl.src = base + nextExt; return; }
+  }
+  imgEl.onerror = null;
+};
+
 /* ==========================================================================
    KNOT & BLOOM — HANDMADE CROCHET STOREFRONT v2.0
    Includes: Google Sheets Live Sync + Dynamic UPI QR + Size Price Add-on + Wishlist
@@ -33,7 +47,7 @@ let PRODUCTS = [
     colors: ["Sunflower Yellow & Red", "Pastel Pink & White", "Lavender & Cream"],
     sizes: ["3 Flowers", "5 Flowers (+₹200)"],
     desc: "Hand-crocheted forever flowers wrapped in aesthetic Korean kraft paper. Never wilts!",
-    img: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=600&q=80"
+    img: "./assets/products/CR-BQT-01.png"
   },
   {
     id: 2,
@@ -44,7 +58,7 @@ let PRODUCTS = [
     colors: ["Blush Pink", "Lavender", "Butter Yellow", "Red"],
     sizes: ["1 Stem", "Set of 3 (+₹350)"],
     desc: "Cute single tulip stem with flexible wire inside — perfect desk decor or mini gift.",
-    img: "https://images.unsplash.com/photo-1584589167171-541ce45f1eea?auto=format&fit=crop&w=600&q=80"
+    img: "./assets/products/CR-BQT-02.png"
   },
   {
     id: 3,
@@ -55,7 +69,7 @@ let PRODUCTS = [
     colors: ["Blue Evil Eye", "Baby Pink Heart", "Sage Green Leaf"],
     sizes: ["Standard"],
     desc: "Lightweight handmade bag charm & keychain with sturdy metal clasp.",
-    img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80"
+    img: "./assets/products/CR-KEY-01.png"
   },
   {
     id: 4,
@@ -66,7 +80,7 @@ let PRODUCTS = [
     colors: ["Cream & Terracotta", "Pastel Daisy", "Black & Ivory"],
     sizes: ["Medium (Daily)", "Large (+₹150)"],
     desc: "Sturdy cotton-yarn crochet tote bag with inner lining. Fits books, wallet & essentials.",
-    img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80"
+    img: "./assets/products/CR-BAG-01.png"
   },
   {
     id: 5,
@@ -77,7 +91,7 @@ let PRODUCTS = [
     colors: ["Caramel Brown", "Off-White", "Pastel Peach"],
     sizes: ["6 inch", "9 inch (+₹250)"],
     desc: "Super soft baby-safe amigurumi plushie stuffed with hypoallergenic fiberfill.",
-    img: "https://images.unsplash.com/photo-1559715541-5daf8a0296d0?auto=format&fit=crop&w=600&q=80"
+    img: "./assets/products/CR-TOY-01.png"
   },
   {
     id: 6,
@@ -88,7 +102,7 @@ let PRODUCTS = [
     colors: ["Sage & Cream", "Daisy White", "Terracotta"],
     sizes: ["Free Size"],
     desc: "Breathable 100% cotton crochet bandana — effortless boho vibe for daily outfits.",
-    img: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=600&q=80"
+    img: "./assets/products/CR-WR-01.png"
   },
   {
     id: 7,
@@ -99,7 +113,7 @@ let PRODUCTS = [
     colors: ["Ivory Cream", "Olive Green", "Custom Colour"],
     sizes: ["XS/S", "M", "L", "Custom Measurements"],
     desc: "Made-to-measure handmade crochet top crafted with soft cotton yarn.",
-    img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+    img: "./assets/products/CR-WR-02.png"
   }
 ];
 
@@ -226,7 +240,7 @@ function renderProducts() {
     return `
       <article class="card">
         <div class="card-img-wrap" data-open="${p.id}">
-          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          <img src="${p.img}" onerror="window.kbImgFallback(this)" alt="${p.name}" loading="lazy" />
           <span class="ship-badge ${isMto ? "mto" : ""}">${p.status}</span>
           <button type="button" class="wish-btn ${isWish ? "active" : ""}" data-wish="${p.id}" aria-label="Save">
             <i class="${isWish ? "fa-solid" : "fa-regular"} fa-heart"></i>
